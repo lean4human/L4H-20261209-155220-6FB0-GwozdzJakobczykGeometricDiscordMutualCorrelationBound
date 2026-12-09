@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\rho$ be any positive semidefinite, trace-one operator on $\\mathbb C^2_A\\otimes\\mathbb C^2_B$.",
+      "id": "density-domain",
+      "lean_fragment": "∀ ρ : GwozdzJakobczykTwoQubit, ρ.PosSemidef → Matrix.trace ρ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an orthonormal basis $(u_0,u_1)$ of the first factor $A$, put $P_k=u_ku_k^\\dagger$ and define\n$$\n\\mathcal P_A(\\rho)=\\sum_{k=0}^{1}(P_k\\otimes I)\\rho(P_k\\otimes I).\n$$",
+      "id": "projective-measurement",
+      "lean_fragment": "let P (k : Fin 2) :=\n    (U * Matrix.single k k 1 * Uᴴ) ⊗ₖ (1 : GwozdzJakobczykQubit)\n  ∑ k : Fin 2, P k * ρ * P k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalized one-sided geometric discord is $D_G^A(\\rho)=2\\min_{\\mathcal P_A}\\|\\rho-\\mathcal P_A(\\rho)\\|_{\\mathrm{HS}}^2$, minimized over all such bases, with $\\|M\\|_{\\mathrm{HS}}^2=\\operatorname{tr}(M^\\dagger M)$.",
+      "id": "normalized-hs-discord",
+      "lean_fragment": "  (Matrix.trace (Mᴴ * M)).re\n\n/-- The one-sided geometric discord with the two-qubit normalization factor. -/\nnoncomputable def gwozdzJakobczykGeometricDiscord (ρ : GwozdzJakobczykTwoQubit) : ℝ :=\n  2 * sInf ((fun U =>\n    gwozdzJakobczykHilbertSchmidtSquare (ρ - gwozdzJakobczykMeasuredState U ρ)) ''\n      (Matrix.unitaryGroup (Fin 2) ℂ : Set GwozdzJakobczykQubit))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\omega_\\rho(X)=\\operatorname{tr}(\\rho X)$.",
+      "id": "expectation",
+      "lean_fragment": "Matrix.trace (ρ * (a ⊗ₖ b)) -\n    Matrix.trace (ρ * (a ⊗ₖ (1 : GwozdzJakobczykQubit))) *\n      Matrix.trace (ρ * ((1 : GwozdzJakobczykQubit) ⊗ₖ b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximal mutual correlation is\n$$\nC_M(\\rho)=\\sup_{\\|a\\|_{\\mathrm{op}}=\\|b\\|_{\\mathrm{op}}=1}\n\\bigl|\\omega_\\rho(a\\otimes b)-\\omega_\\rho(a\\otimes I)\\omega_\\rho(I\\otimes b)\\bigr|,\n$$\nwhere $a$ and $b$ range over complex $2\\times 2$ matrices acting on $A$ and $B$, respectively.",
+      "id": "maximal-mutual-correlation",
+      "lean_fragment": "sSup {r | ∃ a b : GwozdzJakobczykQubit, ‖a‖ = 1 ∧ ‖b‖ = 1 ∧\n    r = ‖gwozdzJakobczykLocalCovariance ρ a b‖}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every two-qubit density matrix $\\rho$ satisfies $\\sqrt{D_G^A(\\rho)}\\le C_M(\\rho)$.",
+      "id": "first-inequality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ρ : GwozdzJakobczykTwoQubit, ρ.PosSemidef → Matrix.trace ρ = 1 →\n    Real.sqrt (gwozdzJakobczykGeometricDiscord ρ) ≤ gwozdzJakobczykMaximalMutualCorrelation ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a5642908f1d9ff6778896dd9cecec7ee328c7632",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the first comparison in (II.23) for all two-qubit density matrices, with explicit projective measurements on subsystem A and operator norms for the local covariance.",
+      "credit": "Marek Gwóźdź and Lech Jakóbczyk record pure-state equality, the Bell-diagonal analytic case and numerical evidence for general mixed states. The cited TrureTuring theorem settles the universal comparison.",
+      "motivation": "Maximal mutual correlation measures total correlation through connected local expectations. This inequality bounds the square root of the discord induced by measuring A.",
+      "statement": "Prove that every two-qubit density matrix $\\rho$ satisfies $\\sqrt{D_G^A(\\rho)}\\le C_M(\\rho)$.",
+      "title": "Maximal mutual correlation bounds the square root of two-qubit geometric discord"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题在任意双量子比特密度矩阵上表述式 (II.23) 的第一条比较，明确计入第一子系统的秩一投影测量、因子二及局域算子范数条件。",
+      "credit": "Marek Gwóźdź 与 Lech Jakóbczyk 记载纯态等号及贝尔对角态的解析情形，并对一般混态报告数值证据。完整的形式化解答来自所引的 TrureTuring 声明。",
+      "motivation": "最大互关联通过局域算子的协方差衡量总关联。该不等式给出第一子系统局域测量诱导的几何量子失谐平方根的普适上界。",
+      "statement": "证明任意双量子比特密度矩阵 $\\rho$ 均满足 $\\sqrt{D_G^A(\\rho)}\\le C_M(\\rho)$。",
+      "title": "最大互关联给出双量子比特几何量子失谐平方根的上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-155220-6FB0-GwozdzJakobczykGeometricDiscordMutualCorrelationBound",
+  "review_scope": {
+    "boundary_cases": "Pure states are equality cases in the source. Product states give zero on both sides, and singular positive semidefinite matrices are included.",
+    "correspondence": {
+      "conclusion": "The real square root of normalized geometric discord measured on the first factor is at most maximal mutual correlation.",
+      "correspondence": "Unitary columns enumerate projective measurements. Cyclic trace reconciles the two Hilbert–Schmidt formulas, and Kronecker products realize the commuting local algebras.",
+      "definitions": "Equations (II.1)–(II.3), (II.14) and (II.15) determine the first-factor measurement, normalized discord, expectation and maximal mutual correlation.",
+      "hypotheses": "Every positive semidefinite trace-one operator on two complex two-dimensional factors is permitted.",
+      "reviewer": "site-review-c9leF3BYC9pGNaUR_9TJSaaXMv7XT6d5UUBhPFFcRPM",
+      "scope": "The frozen statement asks for the first comparison. The paper attributes the second comparison with negativity to reference [20].",
+      "source_statement": "arXiv:1306.0130v2, § II p. 3, first comparison in (II.23), with pure-state equality (II.22) and the explanatory paragraph."
+    },
+    "dependencies": "The frozen target imports Mathlib. The citation solution additionally pins the TrureTuring module containing theorem result.",
+    "domains": "The density variable is a matrix indexed by Fin 2 × Fin 2. Measurement bases are unitary matrices of size two and the local covariance uses norm-one complex matrices of size two.",
+    "nonvacuity": "The state I/4 has trace one and is positive. The unitary identity and the pair of local identities witness nonempty compact optimization domains.",
+    "preparer": "site-publication-a5642908f1d9ff6778896dd9cecec7ee328c7632",
+    "reviewer": "site-review-c9leF3BYC9pGNaUR_9TJSaaXMv7XT6d5UUBhPFFcRPM",
+    "source_sha256": "a675dda00fdfa8f710448e54dcda01a4e63f741e83b89d16e99ef6428845c2de",
+    "target_digest": "e1184453fa260fc830464cd4285d4d68d63a086e61423aa9cf25954521706979"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marek Gwóźdź",
+      "Lech Jakóbczyk"
+    ],
+    "locator": "arXiv:1306.0130v2, § II, p. 3, first inequality of Eq. (II.23) and the paragraph immediately below it.",
+    "path": "README.md",
+    "prior_credit": "Gwóźdź and Jakóbczyk record equality for pure states in Eq. (II.22) and state that the first inequality in Eq. (II.23) can be proved analytically for Bell-diagonal states. They report numerical evidence for general mixed two-qubit states. The cited TrureTuring declaration proves the inequality for every two-qubit density matrix.",
+    "revision": "a5642908f1d9ff6778896dd9cecec7ee328c7632",
+    "sha256": "a675dda00fdfa8f710448e54dcda01a4e63f741e83b89d16e99ef6428845c2de"
+  },
+  "source_digest": "a675dda00fdfa8f710448e54dcda01a4e63f741e83b89d16e99ef6428845c2de",
+  "sources": {
+    "README.md": {
+      "sha256": "a675dda00fdfa8f710448e54dcda01a4e63f741e83b89d16e99ef6428845c2de"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped Kronecker ComplexOrder Matrix.Norms.L2Operator\n\nabbrev GwozdzJakobczykQubit := Matrix (Fin 2) (Fin 2) ℂ\nabbrev GwozdzJakobczykTwoQubit := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\n\n/-- The unread projective measurement on the first qubit in the column basis of a unitary. -/\nnoncomputable def gwozdzJakobczykMeasuredState (U : GwozdzJakobczykQubit)\n    (ρ : GwozdzJakobczykTwoQubit) : GwozdzJakobczykTwoQubit :=\n  let P (k : Fin 2) :=\n    (U * Matrix.single k k 1 * Uᴴ) ⊗ₖ (1 : GwozdzJakobczykQubit)\n  ∑ k : Fin 2, P k * ρ * P k\n\nnoncomputable def gwozdzJakobczykHilbertSchmidtSquare (M : GwozdzJakobczykTwoQubit) : ℝ :=\n  (Matrix.trace (Mᴴ * M)).re\n\n/-- The one-sided geometric discord with the two-qubit normalization factor. -/\nnoncomputable def gwozdzJakobczykGeometricDiscord (ρ : GwozdzJakobczykTwoQubit) : ℝ :=\n  2 * sInf ((fun U =>\n    gwozdzJakobczykHilbertSchmidtSquare (ρ - gwozdzJakobczykMeasuredState U ρ)) ''\n      (Matrix.unitaryGroup (Fin 2) ℂ : Set GwozdzJakobczykQubit))\n\nnoncomputable def gwozdzJakobczykLocalCovariance (ρ : GwozdzJakobczykTwoQubit)\n    (a b : GwozdzJakobczykQubit) : ℂ :=\n  Matrix.trace (ρ * (a ⊗ₖ b)) -\n    Matrix.trace (ρ * (a ⊗ₖ (1 : GwozdzJakobczykQubit))) *\n      Matrix.trace (ρ * ((1 : GwozdzJakobczykQubit) ⊗ₖ b))\n\n/-- The supremum of the modulus of the local covariance on the two operator-norm unit spheres. -/\nnoncomputable def gwozdzJakobczykMaximalMutualCorrelation (ρ : GwozdzJakobczykTwoQubit) : ℝ :=\n  sSup {r | ∃ a b : GwozdzJakobczykQubit, ‖a‖ = 1 ∧ ‖b‖ = 1 ∧\n    r = ‖gwozdzJakobczykLocalCovariance ρ a b‖}\n\n/-- The first inequality in Eq. (II.23), for every two-qubit density matrix. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ρ : GwozdzJakobczykTwoQubit, ρ.PosSemidef → Matrix.trace ρ = 1 →\n    Real.sqrt (gwozdzJakobczykGeometricDiscord ρ) ≤ gwozdzJakobczykMaximalMutualCorrelation ρ\n",
+    "state": "preparing",
+    "target_digest": "e1184453fa260fc830464cd4285d4d68d63a086e61423aa9cf25954521706979"
+  },
+  "target_id": "proposition"
+}

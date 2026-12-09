@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive semidefiniteness permits zero eigenvalues and includes rank-one states and all ranks of mixed states.",
+      "clause": "density-domain",
+      "conclusion": "Each density matrix is subject to the real inequality in the final line of the target.",
+      "definitions": "The two complex two-dimensional factors give the four-dimensional tensor product in the manuscript.",
+      "dependencies": "The two-qubit abbreviation and Mathlib matrix predicates supply the domain, positivity and trace.",
+      "hypotheses": "Positive semidefiniteness and trace one are the two density-matrix hypotheses and occur as separate implications.",
+      "nonvacuity": "The identity divided by four is positive definite and has complex trace one.",
+      "quantifiers": "The universal binder ranges over every complex matrix indexed by Fin 2 × Fin 2 in both coordinates.",
+      "scope_and_credit": "This is the two-qubit state space in Gwóźdź and Jakóbczyk, arXiv v2, p. 2 (II.1) and p. 3 (II.22)–(II.23).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A state diagonal in the chosen local basis on A is fixed by the corresponding measurement.",
+      "clause": "projective-measurement",
+      "conclusion": "The sum of two projector sandwiches represents the unread measurement map used on the left of the target.",
+      "definitions": "Conjugating the kth diagonal matrix unit by U gives the projector onto the kth column, then tensoring extends it by identity on B.",
+      "dependencies": "The fragment uses matrix multiplication, conjugate transpose, Kronecker product and a sum over Fin 2.",
+      "hypotheses": "The optimization restricts U to the unitary group, so the two projections are orthogonal and sum to the identity.",
+      "nonvacuity": "The identity unitary makes the computational basis an admissible measurement for every density matrix.",
+      "quantifiers": "Every orthonormal basis of A is the column basis of a unitary in the discord optimization.",
+      "scope_and_credit": "The authors use this map on A in (II.1) and (II.3). The description after (II.4) identifies rank-one projectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every objective is nonnegative. If some measurement fixes the state, the minimum is zero.",
+      "clause": "normalized-hs-discord",
+      "conclusion": "The discord under Real.sqrt is twice the minimum of the squared Hilbert–Schmidt distance.",
+      "definitions": "The trace of MᴴM is real and nonnegative and equals the trace of MMᴴ by cyclicity. The normalization d/(d−1) specializes to two.",
+      "dependencies": "The expression uses the projector map and the real part of the matrix trace. Compactness explains the manuscript minimum.",
+      "hypotheses": "The objective uses the difference between the state and its unread projective image on A.",
+      "nonvacuity": "The unitary group contains the identity and is compact in finite dimension. The continuous objective attains its minimum.",
+      "quantifiers": "The objective is evaluated at all unitary column bases and the infimum ranges over the resulting real values.",
+      "scope_and_credit": "Equations (II.1)–(II.3) specify the Hilbert–Schmidt quantity, its normalization and the measured factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one gives expectation one on the identity, so a local scalar identity gives zero covariance.",
+      "clause": "expectation",
+      "conclusion": "The expression subtracts the product of the two local expectations from the joint expectation.",
+      "definitions": "Each trace of a product ρX gives the complex expectation in the source.",
+      "dependencies": "The expression uses trace and multiplication of the two embedded local operators on separate factors.",
+      "hypotheses": "The state is a trace-one positive semidefinite matrix on the same tensor product as the operator in each trace.",
+      "nonvacuity": "Using identities on both factors yields defined expectations and contributes zero to the set of covariances.",
+      "quantifiers": "The expectation applies to full-system operators X and is instantiated on the joint operator and both local embeddings.",
+      "scope_and_credit": "The functional in (II.14) is evaluated three times in (II.15) with the given order of the local algebras.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair of identities contributes zero. For a product state every eligible pair has covariance zero.",
+      "clause": "maximal-mutual-correlation",
+      "conclusion": "The real supremum of the covariance moduli is C_M on the larger side of the target inequality.",
+      "definitions": "The two Kronecker embeddings are isometric. The norm of the complex covariance is its modulus.",
+      "dependencies": "The fragment uses Mathlib matrix and complex norms, the covariance expression and the real supremum.",
+      "hypotheses": "The two norm equalities use the scoped L2 operator norm, with all complex matrices of the indicated size eligible.",
+      "nonvacuity": "The spheres contain identity and are compact. The covariance modulus is continuous, so its supremum is finite and attained.",
+      "quantifiers": "For each state the supremum ranges over all pairs of local complex matrices whose operator norms are both one.",
+      "scope_and_credit": "Equation (II.15) and its accompanying norm constraints specify the same maximization over local algebra elements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure states satisfy equality by (II.22). The following text records an analytic special case for Bell-diagonal states.",
+      "clause": "first-inequality",
+      "conclusion": "The target writes the first comparison of (II.23) with the smaller quantity on the left.",
+      "definitions": "The smaller operand is the real square root of normalized HS discord on A. The larger is maximal mutual correlation.",
+      "dependencies": "The proposition uses the matrix definitions above. The cited TrureTuring declaration has the same universal comparison.",
+      "hypotheses": "The two implications impose the density-matrix conditions of positive semidefiniteness and trace one.",
+      "nonvacuity": "Both a rank-one product projector and the maximally mixed state are admissible. In each state both quantities vanish.",
+      "quantifiers": "The binder covers all pure and mixed density matrices, which exhaust the two-qubit states.",
+      "scope_and_credit": "Gwóźdź and Jakóbczyk give mixed-state numerical evidence. TrureTuring supplies the subsequent formal proof for the full domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "16011d0b24106feda17f0ec42336c8d3e7b30794acf3929073ae6b93084c7ae6",
+  "repository": "lean4human/L4H-20261209-155220-6FB0-GwozdzJakobczykGeometricDiscordMutualCorrelationBound",
+  "reviewer_operation": "site-review-c9leF3BYC9pGNaUR_9TJSaaXMv7XT6d5UUBhPFFcRPM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement asks for the first comparison of arXiv:1306.0130v2 § II, Eq. (II.23). The six clauses account for the density-matrix domain, first-factor projective map, normalized squared Hilbert–Schmidt distance, expectation, maximal covariance on the two local operator-norm unit spheres and final comparison. Equation (II.22) accounts for the pure states, preserving the complete two-qubit domain. The other comparison in the chain concerns negativity and is credited by the paper to reference [20].",
+  "source_digest": "a675dda00fdfa8f710448e54dcda01a4e63f741e83b89d16e99ef6428845c2de",
+  "target_id": "proposition"
+}

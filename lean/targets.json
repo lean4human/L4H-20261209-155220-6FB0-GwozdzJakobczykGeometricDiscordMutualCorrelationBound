@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-155220-6FB0-GwozdzJakobczykGeometricDiscordMutualCorrelationBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that every two-qubit density matrix $\\rho$ satisfies $\\sqrt{D_G^A(\\rho)}\\le C_M(\\rho)$.",
+          "title": "Maximal mutual correlation bounds the square root of two-qubit geometric discord",
+          "value": "This inequality bounds the square root of measurement-induced geometric discord by the largest covariance between norm-one local operators. It extends the paper’s Bell-diagonal comparison to every two-qubit state."
+        },
+        "zh": {
+          "statement": "证明任意双量子比特密度矩阵 $\\rho$ 均满足 $\\sqrt{D_G^A(\\rho)}\\le C_M(\\rho)$。",
+          "title": "最大互关联给出双量子比特几何量子失谐平方根的上界",
+          "value": "该不等式用单位算子范数的局域算子所能达到的最大协方差模，控制局域测量诱导的几何量子失谐的平方根。它将论文对贝尔对角态的比较推广到任意双量子比特态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marek Gwóźdź",
+          "Lech Jakóbczyk"
+        ],
+        "locator": "arXiv:1306.0130v2, § II, p. 3, first inequality of Eq. (II.23) and the paragraph immediately below it.",
+        "path": "README.md",
+        "prior_credit": "Gwóźdź and Jakóbczyk record equality for pure states in Eq. (II.22) and state that the first inequality in Eq. (II.23) can be proved analytically for Bell-diagonal states. They report numerical evidence for general mixed two-qubit states. The cited TrureTuring declaration proves the inequality for every two-qubit density matrix.",
+        "revision": "a5642908f1d9ff6778896dd9cecec7ee328c7632",
+        "sha256": "a675dda00fdfa8f710448e54dcda01a4e63f741e83b89d16e99ef6428845c2de"
+      },
+      "state": "preparing",
+      "target_digest": "e1184453fa260fc830464cd4285d4d68d63a086e61423aa9cf25954521706979"
+    }
+  }
 }

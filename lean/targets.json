@@ -24,6 +24,30 @@
           "value": "该不等式用单位算子范数的局域算子所能达到的最大协方差模，控制局域测量诱导的几何量子失谐的平方根。它将论文对贝尔对角态的比较推广到任意双量子比特态。"
         }
       },
+      "review": {
+        "boundary_cases": "Pure states are equality cases in the source. Product states give zero on both sides, and singular positive semidefinite matrices are included.",
+        "correspondence": {
+          "conclusion": "The real square root of normalized geometric discord measured on the first factor is at most maximal mutual correlation.",
+          "correspondence": "Unitary columns enumerate projective measurements. Cyclic trace reconciles the two Hilbert–Schmidt formulas, and Kronecker products realize the commuting local algebras.",
+          "definitions": "Equations (II.1)–(II.3), (II.14) and (II.15) determine the first-factor measurement, normalized discord, expectation and maximal mutual correlation.",
+          "hypotheses": "Every positive semidefinite trace-one operator on two complex two-dimensional factors is permitted.",
+          "reviewer": "site-review-c9leF3BYC9pGNaUR_9TJSaaXMv7XT6d5UUBhPFFcRPM",
+          "scope": "The frozen statement asks for the first comparison. The paper attributes the second comparison with negativity to reference [20].",
+          "source_statement": "arXiv:1306.0130v2, § II p. 3, first comparison in (II.23), with pure-state equality (II.22) and the explanatory paragraph."
+        },
+        "dependencies": "The frozen target imports Mathlib. The citation solution additionally pins the TrureTuring module containing theorem result.",
+        "domains": "The density variable is a matrix indexed by Fin 2 × Fin 2. Measurement bases are unitary matrices of size two and the local covariance uses norm-one complex matrices of size two.",
+        "evidence": {
+          "audit_sha256": "26e4c5bf5279f5fe9676a2ae16f42c5d5828ea4d9c481826c107a1cb915defa5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "16011d0b24106feda17f0ec42336c8d3e7b30794acf3929073ae6b93084c7ae6"
+        },
+        "nonvacuity": "The state I/4 has trace one and is positive. The unitary identity and the pair of local identities witness nonempty compact optimization domains.",
+        "preparer": "site-publication-a5642908f1d9ff6778896dd9cecec7ee328c7632",
+        "reviewer": "site-review-c9leF3BYC9pGNaUR_9TJSaaXMv7XT6d5UUBhPFFcRPM",
+        "source_sha256": "a675dda00fdfa8f710448e54dcda01a4e63f741e83b89d16e99ef6428845c2de",
+        "target_digest": "e1184453fa260fc830464cd4285d4d68d63a086e61423aa9cf25954521706979"
+      },
       "source": {
         "authors": [
           "Marek Gwóźdź",
@@ -35,7 +59,7 @@
         "revision": "a5642908f1d9ff6778896dd9cecec7ee328c7632",
         "sha256": "a675dda00fdfa8f710448e54dcda01a4e63f741e83b89d16e99ef6428845c2de"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1184453fa260fc830464cd4285d4d68d63a086e61423aa9cf25954521706979"
     }
   }
